@@ -1,0 +1,66 @@
+// Function to handle chat messages
+function appendChatMessage(sender, message) {
+    const chatbox = document.getElementById('chatbox');
+    const msgDiv = document.createElement('div');
+    msgDiv.innerHTML = `<strong>${sender}: </strong>${message}`;
+    chatbox.appendChild(msgDiv);
+}
+
+// Function to start recording
+let mediaRecorder;
+let chunks = [];
+async function startRecording() {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    mediaRecorder = new MediaRecorder(stream);
+
+    mediaRecorder.ondataavailable = (e) => {
+        if (e.data.size > 0) {
+            chunks.push(e.data);
+        }
+    };
+
+    mediaRecorder.onstop = () => {
+        const blob = new Blob(chunks, { type: 'audio/wav' });
+        chunks = [];
+        const audioUrl = URL.createObjectURL(blob);
+
+        // Display audio player
+        const audioElement = document.getElementById('audio');
+        audioElement.src = audioUrl;
+        audioElement.style.display = 'block';
+
+        // Send audio to the Flask server for processing
+        sendAudioToServer(blob);
+    };
+
+    mediaRecorder.start();
+    document.getElementById('startButton').disabled = true;
+    document.getElementById('stopButton').disabled = false;
+}
+
+// Function to stop recording
+function stopRecording() {
+    if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+        document.getElementById('startButton').disabled = false;
+        document.getElementById('stopButton').disabled = true;
+    }
+}
+
+// Function to send audio to the Flask server
+async function sendAudioToServer(blob) {
+    const formData = new FormData();
+    formData.append('audio', blob, 'recording.wav');
+
+    const response = await fetch('/process_audio', {
+        method: 'POST',
+        body: formData,
+    });
+
+    if (response.ok) {
+        const reply = await response.text();
+        appendChatMessage('Chatbot', reply);
+    } else {
+        appendChatMessage('Chatbot', 'Error processing audio. Please try again.');
+    }
+}
