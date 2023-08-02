@@ -12,7 +12,7 @@ def process_audio():
     audio_file = request.files['audio']
     audio_path = os.path.join('audios', f'{datetime.datetime.now().strftime("%Y%m%d%H%M%S")}.wav')
     audio_file.save(audio_path)
-    return whisper.getText(path=process_audio)
+    return whisper.getText(path=audio_path)
     # return "hi"
 if __name__ == '__main__':
     app.run(debug=True)
