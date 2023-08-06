@@ -59,7 +59,7 @@ async function sendAudioToServer(blob) {
 
     if (response.ok) {
         const reply = await response.text();
-        appendChatMessage('Chatbot', reply);
+        appendChatMessage('You say', reply);
     } else {
         appendChatMessage('Chatbot', 'Error processing audio. Please try again.');
     }

@@ -5,4 +5,4 @@ def getText(path):
         return transcript("audios/path")
 
     except:
-        return "there is a problem , try again "
+        return "None"
