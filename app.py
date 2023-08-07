@@ -20,5 +20,7 @@ def process_audio():
         return "there is a problem in the server , can you check again after five minutes , thank you !."
     return answer(language , text)
     # return "hi"
+
+
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=True , port=8080)

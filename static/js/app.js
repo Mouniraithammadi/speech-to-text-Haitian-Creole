@@ -46,11 +46,23 @@ function stopRecording() {
         document.getElementById('stopButton').disabled = true;
     }
 }
+function uploadAudio() {
+    const fileInput = document.getElementById('fileInput');
+    const file = fileInput.files[0];
 
-// Function to send audio to the Flask server
-async function sendAudioToServer(blob) {
+    if (!file) {
+        alert('Please select an audio file.');
+        return;
+    }
+
+    // Send the uploaded audio to the Flask server for processing
+    sendAudioToServer(file);
+}
+
+// Function to send audio
+async function sendAudioToServer(file) {
     const formData = new FormData();
-    formData.append('audio', blob, 'recording.wav');
+    formData.append('audio', file, file.name);
 
     const response = await fetch('/process_audio', {
         method: 'POST',
@@ -59,8 +71,8 @@ async function sendAudioToServer(blob) {
 
     if (response.ok) {
         const reply = await response.text();
-        appendChatMessage('You say', reply);
+        appendChatMessage('You  ', reply);
     } else {
-        appendChatMessage('Chatbot', 'Error processing audio. Please try again.');
+        appendChatMessage('System  ', 'Error processing audio. Please try again.');
     }
 }

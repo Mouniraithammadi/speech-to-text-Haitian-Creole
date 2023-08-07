@@ -12,8 +12,13 @@
             <!-- Chat messages will be displayed here -->
         </div>
         <div class="recording">
-            <button id="startButton" onclick="startRecording()">Start Recording</button>
-            <button id="stopButton" onclick="stopRecording()" disabled>Stop Recording</button>
+            <input class="btn" type="file" id="fileInput" accept=".wav, .mp3, .flac">
+            <button class="btn" id="uploadButton" onclick="uploadAudio()">Upload Audio</button>
+
+            <button class="btn" id="startButton" onclick="startRecording()" disabled>Start Recording</button>
+            <button class="btn" id="stopButton" onclick="stopRecording()" disabled>Stop Recording</button>
+
+
         </div>
         <audio id="audio" controls style="display: none;"></audio>
     </div>
