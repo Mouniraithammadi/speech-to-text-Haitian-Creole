@@ -54,6 +54,13 @@ function uploadAudio() {
         alert('Please select an audio file.');
         return;
     }
+    const audioElement = document.createElement('audio');
+    audioElement.controls = true;
+    audioElement.style.marginTop = '10px';
+    document.getElementById('chatbox').appendChild(audioElement);
+
+    const audioUrl = URL.createObjectURL(file);
+    audioElement.src = audioUrl;
 
     // Send the uploaded audio to the Flask server for processing
     sendAudioToServer(file);
