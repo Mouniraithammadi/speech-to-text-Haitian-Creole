@@ -25,10 +25,11 @@ async function startRecording() {
         const audioUrl = URL.createObjectURL(blob);
 
         // Display audio player
-        const audioElement = document.getElementById('audio');
-        audioElement.src = audioUrl;
-        audioElement.style.display = 'block';
-
+        const audioElement = document.createElement('audio');
+    audioElement.controls = true;
+    audioElement.style.marginTop = '10px';
+    document.getElementById('chatbox').appendChild(audioElement);
+    audioElement.src = audioUrl;
         // Send audio to the Flask server for processing
         sendAudioToServer(blob);
     };
@@ -70,7 +71,9 @@ function uploadAudio() {
 async function sendAudioToServer(file) {
     const formData = new FormData();
     formData.append('audio', file, file.name);
-
+    console.log(file.name)
+    
+   
     const response = await fetch('/process_audio', {
         method: 'POST',
         body: formData,
@@ -78,7 +81,7 @@ async function sendAudioToServer(file) {
 
     if (response.ok) {
         const reply = await response.text();
-        appendChatMessage('You  ', reply);
+        appendChatMessage('Bot  ', reply);
     } else {
         appendChatMessage('System  ', 'Error processing audio. Please try again.');
     }

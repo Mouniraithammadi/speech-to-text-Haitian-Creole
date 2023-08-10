@@ -6,19 +6,25 @@ from GPT3 import answer
 app = Flask(__name__)
 i = 0
 language = "Haitian Creole"
+
 @app.route('/')
 def index():
     return render_template('index.html')
-@app.route('/process_audio', methods=['POST'])
+@app.route('/process_audio', methods=['POST' , 'GET'])
 def process_audio():
+    
     audio_file = request.files['audio']
-    audio_path = os.path.join('audios', f'{datetime.datetime.now().strftime("%Y%m%d%H%M%S")}.wav')
+    
+    print(audio_file.filename)
+    print(request)
+    audio_path = os.path.join('audios', f'{datetime.datetime.now().strftime("%Y%m%d%H%M%S")}'+ audio_file.filename)
+    if len(audio_path.split('.')) < 2:
+        audio_path = audio_path + '.wav'
     audio_file.save(audio_path)
-
     text =  whisper.getText(path=audio_path)
     if text == "None":
         return "there is a problem in the server , can you check again after five minutes , thank you !."
-    return answer(language , text)
+    return answer(language , text["text"])
     # return "hi"
 
 
