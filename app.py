@@ -3,6 +3,11 @@ from flask import Flask, render_template, request
 import whisper
 import datetime
 from GPT3 import answer
+
+import helpers.date_helper
+import helpers.file_helper
+import helpers.string_helper
+import helpers.validation_helper
 app = Flask(__name__)
 i = 0
 language = "Haitian Creole"
